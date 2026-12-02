@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-labelledby="t d">
-<title id="t">Training loop — live activity</title><desc id="d">Last 26 weeks: 283 GitHub contributions, 63 LeetCode submissions, 1 Medium articles, 0 posts. 418 contributions in 365 days; 233 LeetCode problems solved (82 easy, 110 medium, 41 hard); 34-day streak; 2 articles.</desc>
+<title id="t">Training loop — live activity</title><desc id="d">Last 26 weeks: 283 GitHub contributions, 63 LeetCode submissions, 1 Medium articles, 0 posts. 418 contributions in 365 days; 233 LeetCode problems solved (81 easy, 111 medium, 41 hard); 34-day streak; 2 articles.</desc>
 <style>
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 @keyframes twinkle{0%,100%{opacity:1}50%{opacity:.25}}
@@ -330,10 +330,10 @@
 <g fill="#e8ecf3" class="fr" style="--i:12;--d:0.65s" transform="translate(888.5 138) scale(0.216)"><use href="#displayB58" x="0"/><use href="#displayB59" x="149"/><use href="#displayB59" x="301"/></g>
 <g fill="#e8ecf3" class="fr end" style="--i:13;--d:0.65s" transform="translate(888.5 138) scale(0.216)"><use href="#displayB58" x="0"/><use href="#displayB59" x="149"/><use href="#displayB59" x="301"/></g>
 <g fill="#8b93a7" transform="translate(888.5 158) scale(0.044)"><use href="#mono102" x="0"/><use href="#mono105" x="150"/><use href="#mono94" x="300"/><use href="#mono67" x="450"/><use href="#mono90" x="600"/><use href="#mono72" x="750"/><use href="#mono91" x="900"/><use href="#mono106" x="1050"/><use href="#mono106" x="1350"/><use href="#mono94" x="1500"/><use href="#mono90" x="1650"/><use href="#mono114" x="1800"/><use href="#mono72" x="1950"/><use href="#mono70" x="2100"/></g>
-<rect class="grow" style="--i:0;--d:1s" x="888.5" y="168" width="80.9" height="5" rx="2.5" fill="#3de0ff" fill-opacity="0.55"/>
-<rect class="grow" style="--i:1;--d:1s" x="971.4" y="168" width="109.2" height="5" rx="2.5" fill="#c6ff3d" fill-opacity="0.75"/>
+<rect class="grow" style="--i:0;--d:1s" x="888.5" y="168" width="79.9" height="5" rx="2.5" fill="#3de0ff" fill-opacity="0.55"/>
+<rect class="grow" style="--i:1;--d:1s" x="970.4" y="168" width="110.2" height="5" rx="2.5" fill="#c6ff3d" fill-opacity="0.75"/>
 <rect class="grow" style="--i:2;--d:1s" x="1082.6" y="168" width="39.4" height="5" rx="2.5" fill="#c6ff3d" fill-opacity="1"/>
-<g fill="#8b93a7" transform="translate(888.5 188) scale(0.04)"><use href="#mono131" x="0"/><use href="#mono125" x="150"/><use href="#mono15" x="450"/><use href="#mono149" x="750"/><use href="#mono124" x="1050"/><use href="#mono124" x="1200"/><use href="#mono123" x="1350"/><use href="#mono31" x="1650"/><use href="#mono149" x="1950"/><use href="#mono127" x="2250"/><use href="#mono124" x="2400"/><use href="#mono22" x="2700"/></g>
+<g fill="#8b93a7" transform="translate(888.5 188) scale(0.04)"><use href="#mono131" x="0"/><use href="#mono124" x="150"/><use href="#mono15" x="450"/><use href="#mono149" x="750"/><use href="#mono124" x="1050"/><use href="#mono124" x="1200"/><use href="#mono124" x="1350"/><use href="#mono31" x="1650"/><use href="#mono149" x="1950"/><use href="#mono127" x="2250"/><use href="#mono124" x="2400"/><use href="#mono22" x="2700"/></g>
 <g fill="#c6ff3d" transform="translate(625 214) scale(0.04)"><use href="#mono30" x="0"/><use href="#mono15" x="185"/><use href="#mono15" x="370"/><use href="#mono47" x="555"/><use href="#mono11" x="740"/><use href="#mono34" x="925"/><use href="#mono13" x="1110"/><use href="#mono15" x="1295"/></g>
 <g fill="#e8ecf3" class="fr" style="--i:0;--d:0.80s" transform="translate(625 266) scale(0.216)"><use href="#displayB63" x="0"/></g>
 <g fill="#e8ecf3" class="fr" style="--i:1;--d:0.80s" transform="translate(625 266) scale(0.216)"><use href="#displayB57" x="0"/><use href="#displayB59" x="113"/></g>
