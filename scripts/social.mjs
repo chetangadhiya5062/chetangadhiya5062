@@ -12,7 +12,7 @@ const outDir = path.join(root, "assets", "social");
 fs.mkdirSync(outDir, { recursive: true });
 
 const cards = [
-  ...S.projects.map((p) => ({ file: p.repo.split("/")[1], index: p.index, kicker: p.kicker, name: p.name, line: p.oneLiner.replace(/\s*→\s*/g, " to "), stack: p.stack, metric: p.metric })),
+  ...S.projects.filter((p) => p.repo).map((p) => ({ file: p.repo.split("/")[1], index: p.index, kicker: p.kicker, name: p.name, line: p.oneLiner.replace(/\s*→\s*/g, " to "), stack: p.stack, metric: p.metric })),
   {
     file: "chetan-portfolio", index: 5, kicker: "Portfolio · Next.js · WebGL", name: "Forward Pass",
     line: "Self-updating portfolio: live GitHub, LeetCode and Medium activity, a WebGL particle hero and a private admin.",

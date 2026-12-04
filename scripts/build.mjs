@@ -65,27 +65,44 @@ const feedLines = latestItems(feed.latest)
   .join("\n") || "- Nothing new yet.";
 
 const L = S.person.links;
-const about = `I engineer AI systems designed to run in production, not just perform well in a demo. At HNNOIX's NeuroFlow AI I built core platform infrastructure — a provider-agnostic LLM Gateway, RAG Runtime, AI Memory Layer and agent-execution runtimes — on Clean Architecture and SOLID. Before that I shipped two GenAI systems as a freelancer: multi-agent fact verification and knowledge-grounded QA. Final-year B.Tech CSE at PDEU, open to ${S.person.openTo}.`;
+const site = S.person.site;
+const alt = (s) => s.replace(/"/g, "&quot;");
 
-const cell = (p) =>
-  `<td width="50%" valign="top" align="center"><a href="${p.url}">${pic(`assets/projects/${p.slug}`, `${p.name}: ${p.oneLiner} ${p.metric.value} ${p.metric.label}.`, 'width="100%"')}</a></td>`;
+const cardImg = (p, width) =>
+  `<a href="${p.url}">${pic(`assets/projects/${p.slug}`, alt(`${p.name}: ${p.oneLiner} ${p.metric.value} ${p.metric.label}.`), `width="${width}"`)}</a>`;
 const rows = [];
-for (let i = 0; i < S.projects.length; i += 2) rows.push(`<tr>${cell(S.projects[i])}${S.projects[i + 1] ? cell(S.projects[i + 1]) : ""}</tr>`);
+for (let i = 0; i < S.projects.length; i += 2) {
+  const [a, b] = [S.projects[i], S.projects[i + 1]];
+  rows.push(
+    b
+      ? `<tr><td width="50%" valign="top" align="center">${cardImg(a, "100%")}</td><td width="50%" valign="top" align="center">${cardImg(b, "100%")}</td></tr>`
+      : `<tr><td colspan="2" valign="top" align="center">${cardImg(a, "50%")}</td></tr>`,
+  );
+}
+const privateNames = S.projects.filter((p) => !p.repo).map((p) => p.name);
+const listJoin = (xs) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
+
+const pubs = (S.publications || [])
+  .map((p) => `- **[${p.title}](${p.url})**<br>${p.authors} · *${p.venue}* · ${p.date}<br><sub>${p.summary}</sub>`)
+  .join("\n");
+const wins = (S.achievements || []).map((a) => `- ${a}`).join("\n");
+const certs = (S.certifications || []).join(" · ");
 
 const date = feed.generatedAt.slice(0, 10);
 const readme = `<div align="center">
 
 ${pic("assets/hero", "Chetan Gadhiya — AI Engineer. GenAI and agentic systems built to run in production.", 'width="100%"')}
 
+**[Portfolio](${site})** · **[Resume](${site}/resume)** · [LinkedIn](${L.linkedin}) · [X](${L.x}) · [Medium](${L.medium}) · [LeetCode](${L.leetcode}) · [Email](mailto:${S.person.email})
+
 </div>
 
-${about}
+I build AI systems that are meant to run in production, not just look good in a demo. I measure them, test them against failure and keep the decisions the numbers support.
 
-[Portfolio](${S.person.site}) · [Resume](${S.person.site}/resume) · [LinkedIn](${L.linkedin}) · [X](${L.x}) · [Medium](${L.medium}) · [LeetCode](${L.leetcode}) · [Email](mailto:${S.person.email})
-
-## Hidden layers
-
-${pic("assets/experience", "Experience as connected layers: Encode PDEU, Cognifyz Technologies, freelance GenAI engineering, and HNNOIX NeuroFlow AI.", 'width="100%"')}
+- **Now:** final-year B.Tech CSE at PDEU (CGPA 8.71/10, graduating May 2027)
+- **Last:** Research & Innovation Intern at HNNOIX (NeuroFlow AI), building the LLM Gateway, RAG Runtime, AI Memory Layer and agent runtimes of an AI operating platform
+- **Published:** co-author at ICCMSE 2026 on leakage-free diabetic readmission prediction
+- **Looking for:** ${S.person.openTo}
 
 ## Attention
 
@@ -93,7 +110,19 @@ ${pic("assets/experience", "Experience as connected layers: Encode PDEU, Cognify
 ${rows.join("\n")}
 </table>
 
-<sub>AetherMail and Truth AI were built with teammates; see each repository's contributors. Case studies: [chetangadhiya.vercel.app](${S.person.site}/#projects).</sub>
+<sub>${listJoin(privateNames)} are private repositories: the cards link to their case studies, and I'm happy to walk through the code. AetherMail and Truth AI were built with teammates. All case studies: [${site.replace(/^https:\/\//, "")}](${site}/#projects).</sub>
+
+## Hidden layers
+
+${pic("assets/experience", "Experience as connected layers: Encode PDEU, Cognifyz Technologies, freelance GenAI engineering, and HNNOIX NeuroFlow AI.", 'width="100%"')}
+
+## Publications
+
+${pubs}
+
+## Parameters
+
+${pic("assets/skills", alt(`Skills as a six-layer stack. ${S.skills.map((g) => `${g.label}: ${g.skills.join(", ")}`).join(". ")}.`), 'width="100%"')}
 
 ## Training loop
 
@@ -105,13 +134,15 @@ ${pic("assets/stats", `Live activity: ${feed.stats.githubContributions365} GitHu
 ${feedLines}
 <!-- FEED:END -->
 
-## Parameters
+## Regularization
 
-${pic("assets/skills", "Skills as a six-layer stack: AI/ML, GenAI and agentic, AI engineering, data and distributed, programming and tools, core CS.", 'width="100%"')}
+${wins}
+
+<sub>Certifications: ${certs}</sub>
 
 ---
 
-<sub>built as a forward pass · auto-updated ${date} · source → [chetangadhiya.vercel.app](${S.person.site})</sub>
+<div align="center"><sub>built as a forward pass · auto-updated ${date} · source → <a href="${site}">${site.replace(/^https:\/\//, "")}</a></sub></div>
 `;
 changed += out("README.md", readme);
 console.log(changed ? `${changed} file(s) updated` : "no changes");

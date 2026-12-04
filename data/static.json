@@ -96,6 +96,68 @@
   "projects": [
     {
       "index": 1,
+      "slug": "freight-copilot",
+      "name": "Freight Exception Copilot",
+      "kicker": "Agentic platform · Logistics · Eval-first",
+      "repo": null,
+      "oneLiner": "Investigates held containers and disputed freight charges, computes duty and demurrage in tested code, and executes only human-approved fixes.",
+      "stack": [
+        "Temporal",
+        "LangGraph",
+        "MCP",
+        "pgvector",
+        "FastAPI"
+      ],
+      "metric": {
+        "value": "0 / 365",
+        "label": "unauthorized writes · injection tests"
+      },
+      "url": "https://chetangadhiya.vercel.app/projects/freight-exception-copilot",
+      "caseStudy": "https://chetangadhiya.vercel.app/projects/freight-exception-copilot"
+    },
+    {
+      "index": 2,
+      "slug": "vulnrefine",
+      "name": "VulnRefine",
+      "kicker": "Security · QLoRA fine-tuning · Multi-agent",
+      "repo": null,
+      "oneLiner": "A four-agent pipeline that finds, explains, patches and verifies vulnerabilities in 16 languages, entirely on local hardware.",
+      "stack": [
+        "Qwen2.5-Coder-7B",
+        "QLoRA",
+        "PyTorch",
+        "Ollama"
+      ],
+      "metric": {
+        "value": "F1 0.889",
+        "label": "up from 0.745 · FPR 26% to 2.5%"
+      },
+      "url": "https://chetangadhiya.vercel.app/projects/vulnrefine",
+      "caseStudy": "https://chetangadhiya.vercel.app/projects/vulnrefine"
+    },
+    {
+      "index": 3,
+      "slug": "readmission",
+      "name": "Diabetic Readmission",
+      "kicker": "Research paper · ICCMSE 2026 · PDEU",
+      "repo": null,
+      "oneLiner": "A leakage-free study of 30-day readmission on 101,766 encounters, with patient-grouped splits and a custom out-of-fold stack.",
+      "stack": [
+        "XGBoost",
+        "LightGBM",
+        "CatBoost",
+        "SHAP",
+        "Optuna"
+      ],
+      "metric": {
+        "value": "0.695",
+        "label": "ROC-AUC · 14,038 held-out patients"
+      },
+      "url": "https://chetangadhiya.vercel.app/projects/readmission-prediction",
+      "caseStudy": "https://chetangadhiya.vercel.app/projects/readmission-prediction"
+    },
+    {
+      "index": 4,
       "slug": "openenv",
       "name": "OpenEnv",
       "kicker": "Reinforcement learning · LLM agents",
@@ -115,7 +177,7 @@
       "caseStudy": "https://chetangadhiya.vercel.app/projects/openenv"
     },
     {
-      "index": 2,
+      "index": 5,
       "slug": "aethermail",
       "name": "AetherMail",
       "kicker": "Agents · RAG · Streaming data",
@@ -135,7 +197,7 @@
       "caseStudy": "https://chetangadhiya.vercel.app/projects/aethermail"
     },
     {
-      "index": 3,
+      "index": 6,
       "slug": "neuroflow-ai",
       "name": "NeuroFlow AI",
       "kicker": "Platform engineering · HNNOIX",
@@ -155,7 +217,7 @@
       "caseStudy": "https://chetangadhiya.vercel.app/projects/neuroflow-ai"
     },
     {
-      "index": 4,
+      "index": 7,
       "slug": "truth-ai",
       "name": "Truth AI",
       "kicker": "Multi-agent · GenAI Exchange Hackathon",
@@ -182,22 +244,27 @@
       "skills": [
         "Machine Learning",
         "Deep Learning",
-        "Reinforcement Learning",
+        "RL",
         "NLP",
         "LLMs",
-        "RAG"
+        "RAG",
+        "QLoRA / LoRA",
+        "Hugging Face",
+        "LLM evaluation"
       ]
     },
     {
       "layer": "L2",
       "label": "GenAI & Agentic",
       "skills": [
-        "Multi-Agent Systems",
+        "Multi-Agent",
         "AI Agents",
         "CrewAI",
         "LangGraph",
+        "MCP",
         "Gemini",
         "Llama 3",
+        "Ollama",
         "AWS Bedrock",
         "OpenRouter"
       ]
@@ -210,6 +277,8 @@
         "Pydantic",
         "FastAPI",
         "Vector DBs (Qdrant)",
+        "pgvector",
+        "Temporal",
         "REST",
         "WebSockets"
       ]
@@ -232,7 +301,8 @@
         "Python",
         "SQL",
         "Docker",
-        "Git/GitHub"
+        "Git/GitHub",
+        "CI"
       ]
     },
     {
@@ -243,5 +313,27 @@
         "Problem solving"
       ]
     }
+  ],
+  "publications": [
+    {
+      "title": "Patient-Level Evaluation of Gradient-Boosted Ensembles for Diabetic Readmission Prediction",
+      "authors": "V. Pandya, D. P. Singh, C. Gadhiya",
+      "venue": "ICCMSE 2026 & 28th GAMS Annual Conference, PDEU",
+      "date": "Nov 2026",
+      "url": "https://chetangadhiya.vercel.app/projects/readmission-prediction",
+      "summary": "Leakage-free pipeline on 101,766 encounters with patient-grouped splits and an out-of-fold XGBoost / LightGBM / CatBoost stack: 0.695 ROC-AUC on 14,038 held-out patients, with exact SHAP attributions for the full stack."
+    }
+  ],
+  "achievements": [
+    "Code4Cause 2.0 (NSUT): selected among **1,200+** teams",
+    "Smart India Hackathon: **top 25** in internal rounds, 2024 and 2025",
+    "IEEE AIMV 2025: Lead Student Volunteer, **160+** papers and a **35-member** team",
+    "GenAI Exchange Hackathon: Truth AI with team AI Gyani"
+  ],
+  "certifications": [
+    "OCI Foundations Associate",
+    "AWS Generative AI Developer",
+    "NPTEL Deep Learning (IIT Ropar)",
+    "ISRO-IIRS AI/ML for Geodata Analysis"
   ]
 }
