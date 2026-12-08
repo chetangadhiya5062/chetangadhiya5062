@@ -87,7 +87,7 @@ I build AI systems that are meant to run in production, not just look good in a 
 ## Output logits
 
 <!-- FEED:START -->
-- `medium` · 2026-12-06 · [AI reads, code computes, humans approve: building a freight exception copilot as a student](https://medium.com/@ChetanGadhiy017/ai-reads-code-computes-humans-approve-building-a-freight-exception-copilot-as-a-student-23b2c59c6dee)
+- `medium` · 2026-12-06 · [AI reads, code computes, humans approve: building a freight exception copilot as a student](https://dispatch.jsipe.com/ai-reads-code-computes-humans-approve-building-a-freight-exception-copilot-as-a-student-23b2c59c6dee)
 - `github` · 2026-11-27 · [open-env-nuclei: Merge pull request #12 from chetangadhiya5062/v4.1-cleanup](https://github.com/chetangadhiya5062/open-env-nuclei/commit/7d68601317f71984a36fa3203efd978e875ad4c2)
 - `github` · 2026-11-27 · [open-env-nuclei: docs: model choice guide, leak policy, changelog and phase notes for …](https://github.com/chetangadhiya5062/open-env-nuclei/commit/6b042adde136368537015630805dcb23e2e16ec2)
 - `medium` · 2026-10-19 · [“The Schema as Contract: How to Design AI + Deterministic Systems That Don’t Lose Money”](https://medium.com/@ChetanGadhiy017/the-schema-as-contract-how-to-design-ai-deterministic-systems-that-dont-lose-money-8bd1ca73fb02)
@@ -105,4 +105,4 @@ I build AI systems that are meant to run in production, not just look good in a 
 
 ---
 
-<div align="center"><sub>built as a forward pass · auto-updated 2026-12-07 · source → <a href="https://chetangadhiya.vercel.app">chetangadhiya.vercel.app</a></sub></div>
+<div align="center"><sub>built as a forward pass · auto-updated 2026-12-08 · source → <a href="https://chetangadhiya.vercel.app">chetangadhiya.vercel.app</a></sub></div>
