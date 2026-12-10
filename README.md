@@ -81,12 +81,13 @@ I build AI systems that are meant to run in production, not just look good in a 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg">
-  <img alt="Live activity: 0 GitHub contributions in 365 days, 233 LeetCode problems solved, 34-day streak, 3 Medium articles, and a unified 26-week heatmap." src="assets/stats-dark.svg" width="100%">
+  <img alt="Live activity: 0 GitHub contributions in 365 days, 233 LeetCode problems solved, 34-day streak, 4 Medium articles, and a unified 26-week heatmap." src="assets/stats-dark.svg" width="100%">
 </picture>
 
 ## Output logits
 
 <!-- FEED:START -->
+- `medium` · 2026-12-10 · [Can a small local model find and fix security bugs? What I learned fine-tuning a 7B model](https://dispatch.jsipe.com/can-a-small-local-model-find-and-fix-security-bugs-what-i-learned-fine-tuning-a-7b-model-d7778a8ef837)
 - `medium` · 2026-12-06 · [AI reads, code computes, humans approve: building a freight exception copilot as a student](https://dispatch.jsipe.com/ai-reads-code-computes-humans-approve-building-a-freight-exception-copilot-as-a-student-23b2c59c6dee)
 - `medium` · 2026-10-19 · [“The Schema as Contract: How to Design AI + Deterministic Systems That Don’t Lose Money”](https://medium.com/@ChetanGadhiy017/the-schema-as-contract-how-to-design-ai-deterministic-systems-that-dont-lose-money-8bd1ca73fb02)
 - `medium` · 2025-04-22 · [When Tech Meets Laziness: Are We Losing the Drive to Do Things Ourselves?](https://medium.com/@ChetanGadhiy017/when-tech-meets-laziness-are-we-losing-the-drive-to-do-things-ourselves-e019bfca4783)
@@ -103,4 +104,4 @@ I build AI systems that are meant to run in production, not just look good in a 
 
 ---
 
-<div align="center"><sub>built as a forward pass · auto-updated 2026-12-09 · source → <a href="https://chetangadhiya.vercel.app">chetangadhiya.vercel.app</a></sub></div>
+<div align="center"><sub>built as a forward pass · auto-updated 2026-12-10 · source → <a href="https://chetangadhiya.vercel.app">chetangadhiya.vercel.app</a></sub></div>
