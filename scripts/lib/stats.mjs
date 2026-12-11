@@ -18,7 +18,7 @@ export function stats(theme, feed) {
 
   d.raw(`<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16" fill="${t.base}" stroke="${t.line}"/>`);
   d.raw(`<circle class="pulse" cx="52" cy="44" r="3.5" fill="${t.lime}"/>`);
-  d.text("LIVE · GITHUB + LEETCODE + MEDIUM + POSTS · LAST 26 WEEKS", { font: "mono", size: 11, x: 66, y: 48, fill: t.muted, ls: 1.4 });
+  d.text("TRAINING TELEMETRY · GITHUB + LEETCODE + MEDIUM + POSTS · LAST 26 WEEKS", { font: "mono", size: 11, x: 66, y: 48, fill: t.muted, ls: 1.4 });
 
   // ---- heatmap ---------------------------------------------------------------------------------
   const CELL = 15, GAP = 4, STEP = CELL + GAP, X0 = 48, Y0 = 92;
@@ -68,16 +68,19 @@ export function stats(theme, feed) {
   const NX = X0 + hmW + 64;
   const colW = (W - 48 - NX) / 2;
   const nums = [
-    { v: s.githubContributions365, label: "contributions · 365 days", sub: "GitHub" },
+    // a zero would read as "inactive" when the count only misses private work, so show recent LeetCode volume instead
+    s.githubContributions365 > 0
+      ? { v: s.githubContributions365, label: "contributions · 365 days", sub: "GitHub" }
+      : { v: tot.l, label: "submissions · 26 weeks", sub: "LeetCode" },
     { v: s.leetcodeSolved, label: "problems solved", sub: "LeetCode", bar: true },
     { v: s.leetcodeStreak, label: "day streak", sub: "LeetCode" },
     { v: s.mediumPosts, label: s.mediumPosts === 1 ? "article" : "articles", sub: "Medium" },
   ];
   nums.forEach((n, i) => {
     const x = NX + (i % 2) * colW, y = 86 + Math.floor(i / 2) * 128;
-    d.text(n.sub.toUpperCase(), { font: "mono", size: 10, x, y, fill: t.lime, ls: 1.4 });
+    d.text(n.sub.toUpperCase(), { font: "mono", size: 10, x, y, fill: t.muted, ls: 1.4 });
     countFrames(n.v).forEach((val, k, arr) =>
-      d.text(String(val), { font: "displayB", size: 54, x, y: y + 52, fill: t.ink, attr: `class="fr${k === arr.length - 1 ? " end" : ""}" style="--i:${k};--d:${(0.5 + i * 0.15).toFixed(2)}s"` }),
+      d.text(String(val), { font: "serif", size: 64, x, y: y + 54, fill: t.lime, attr: `class="fr${k === arr.length - 1 ? " end" : ""}" style="--i:${k};--d:${(0.5 + i * 0.15).toFixed(2)}s"` }),
     );
     d.text(n.label, { font: "mono", size: 11, x, y: y + 72, fill: t.muted });
     if (n.bar) {

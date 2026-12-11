@@ -19,7 +19,7 @@ export function skills(theme, groups) {
     d.text(g.label, { font: "displayM", size: 17, x: 66, y: y + 1, fill: t.ink });
     let x = 280;
     g.skills.forEach((s, k) => {
-      d.raw(`<circle class="tw" style="--i:${i * 3 + k}" cx="${x + 2}" cy="${y - 4}" r="2" fill="${t.line === "#1c2230" ? "#2a3347" : "#b1bac4"}"/>`);
+      d.raw(`<circle class="tw" style="--i:${i * 3 + k}" cx="${x + 2}" cy="${y - 4}" r="2" fill="${t.faint}"/>`);
       x += 12 + d.text(s, { font: "mono", size: 12, x: x + 12, y, fill: t.muted }) + 14;
     });
     // depth bar: deeper layers are darker, like the site's rail

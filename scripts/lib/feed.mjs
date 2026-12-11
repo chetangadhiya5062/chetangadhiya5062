@@ -101,6 +101,12 @@ async function fromSources() {
 }
 
 export async function loadFeed() {
+  // Local previews: FEED_FILE=path/to/feed.json renders from a saved feed instead of the network.
+  if (process.env.FEED_FILE) {
+    const fs = await import("node:fs");
+    const f = JSON.parse(fs.readFileSync(process.env.FEED_FILE, "utf8"));
+    if (valid(f)) return { feed: f, via: `file ${process.env.FEED_FILE}` };
+  }
   try {
     return { feed: await fromPortfolio(), via: "portfolio feed" };
   } catch (e) {

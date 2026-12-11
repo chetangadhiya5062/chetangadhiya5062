@@ -1,42 +1,50 @@
 import { ANIM_CSS, Doc, measure, r1, wrap } from "./svg.mjs";
 
-/** "Hidden layers": each role is a layer node; synapses connect them chronologically. */
+/** 04 · Reason: each role drawn as an agent run (plan → tool → observe → output), like the portfolio's traces. */
 export function experience(theme, roles) {
-  const W = 1200, H = 236;
+  const W = 1200, GAP = 24, CW = (W - GAP) / 2, PAD = 26, KW = 74, TW = CW - PAD * 2 - KW;
+  const t = theme;
+  const color = { plan: t.cyan, tool: t.tool, observe: t.observe, output: t.lime };
+  const kindOf = (n, k) => (n === 1 ? "output" : k === 0 ? "plan" : k === n - 1 ? "output" : k % 2 ? "tool" : "observe");
+
+  const cards = roles.map((r, i) => {
+    const steps = r.bullets.map((b, k) => ({ kind: kindOf(r.bullets.length, k), lines: wrap(b, "body", 14, TW) }));
+    const h = 112 + steps.reduce((a, s) => a + s.lines.length * 21 + 14, 0) + (r.repo ? 30 : 6);
+    return { r, i, steps, h };
+  });
+  const rowH = [];
+  for (let i = 0; i < cards.length; i += 2) rowH.push(Math.max(cards[i].h, cards[i + 1]?.h ?? 0));
+  const H = rowH.reduce((a, b) => a + b, 0) + GAP * (rowH.length - 1) + 2;
+
   const d = new Doc(W, H, theme, {
-    title: "Experience as hidden layers",
-    desc: roles.map((r) => `${r.period}: ${r.title.join(" ")}, ${r.org}`).join(". "),
+    title: "Experience as agent traces",
+    desc: roles.map((r) => `${r.period}: ${r.title}, ${r.org}. ${r.bullets.join(" ")}`).join(" "),
   });
   d.css = ANIM_CSS;
-  const t = theme;
-  const n = roles.length;
-  const cw = 252, gap = (W - 48 - n * cw) / (n - 1), top = 28, ch = 180;
 
-  roles.forEach((r, i) => {
-    const x = 24 + i * (cw + gap);
-    if (i < n - 1) {
-      const x1 = x + cw, x2 = x1 + gap, y = top + ch / 2;
-      const mid = `M${r1(x1)},${y} C${r1(x1 + gap * 0.5)},${y} ${r1(x2 - gap * 0.5)},${y} ${r1(x2)},${y}`;
-      d.raw(`<circle r="3.5" opacity="0" fill="${t.cyan}"><animateMotion dur="2.4s" begin="${(0.8 + i * 0.7).toFixed(1)}s" repeatCount="indefinite" path="${mid}"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2.4s" begin="${(0.8 + i * 0.7).toFixed(1)}s" repeatCount="indefinite"/></circle>`);
-      [-26, 0, 26].forEach((dy, k) => {
-        d.raw(`<path d="M${r1(x1)},${y + dy * 0.4} C${r1(x1 + gap * 0.5)},${y + dy * 0.4} ${r1(x2 - gap * 0.5)},${y - dy * 0.4} ${r1(x2)},${y - dy * 0.4}" fill="none" stroke="${k === 1 ? t.lime : t.line}" stroke-width="${k === 1 ? 1.4 : 1}" ${k === 1 ? 'class="flow"' : ""} opacity="${k === 1 ? 0.85 : 1}"/>`);
-      });
-    }
-    const last = i === n - 1;
-    d.raw(`<g class="rise" style="--i:${i};--d:.2s">`);
-    d.raw(`<rect x="${r1(x)}" y="${top}" width="${cw}" height="${ch}" rx="14" fill="${t.surface}" stroke="${last ? t.lime : t.line}" ${last ? 'stroke-opacity="0.7"' : ""}/>`);
-    d.text(`H${i + 1}`, { font: "mono", size: 11, x: x + cw - 16, y: top + 28, fill: t.muted, anchor: "end", ls: 1 });
-    d.text(r.period, { font: "mono", size: 11, x: x + 18, y: top + 28, fill: t.lime });
-    r.title.forEach((line, k) => d.text(line, { font: "displayM", size: 19, x: x + 18, y: top + 62 + k * 24, fill: t.ink }));
-    d.text(r.org, { font: "mono", size: 11, x: x + 18, y: top + 120, fill: t.muted });
-
-    // "neurons": one dot per skill, then the first skills as text
-    r.skills.slice(0, 7).forEach((_, k) => {
-      const cx = x + 22 + k * 14;
-      d.raw(`<circle class="${k < 3 ? "tw" : ""}" style="--i:${i * 2 + k}" cx="${cx}" cy="${top + 145}" r="3.2" fill="${k < 3 ? t.lime : "none"}" stroke="${t.lime}" stroke-opacity="${k < 3 ? 1 : 0.5}"/>`);
+  cards.forEach(({ r, i, steps }) => {
+    const row = Math.floor(i / 2);
+    const x = 1 + (i % 2) * (CW + GAP), y = 1 + rowH.slice(0, row).reduce((a, b) => a + b + GAP, 0), h = rowH[row];
+    d.raw(`<g class="rise" style="--i:${i};--d:.1s">`);
+    d.raw(`<rect x="${r1(x)}" y="${y}" width="${r1(CW - 2)}" height="${h - 2}" rx="16" fill="${t.surface}" stroke="${i === 0 ? t.lime : t.line}" stroke-opacity="${i === 0 ? 0.45 : 1}"/>`);
+    d.text(`RUN #${String(roles.length - i).padStart(2, "0")} · ${r.period.toUpperCase()}`, { font: "mono", size: 11, x: x + PAD, y: y + 34, fill: t.lime, ls: 1.4 });
+    const pw = measure("status: done", "mono", 11) + 24;
+    d.raw(`<rect x="${r1(x + CW - PAD - pw)}" y="${y + 18}" width="${r1(pw)}" height="24" rx="12" fill="none" stroke="${t.lime}" stroke-opacity="0.45"/>`);
+    d.text("status: done", { font: "mono", size: 11, x: x + CW - PAD - pw + 12, y: y + 34, fill: t.lime });
+    d.text(r.title, { font: "displayB", size: 22, x: x + PAD, y: y + 68, fill: t.ink });
+    d.text(`${r.org}${r.place ? ` · ${r.place}` : ""}`, { font: "body", size: 13, x: x + PAD, y: y + 90, fill: t.muted });
+    d.raw(`<path d="M${r1(x + PAD)},${y + 104} H${r1(x + CW - PAD)}" stroke="${t.line}"/>`);
+    let sy = y + 130;
+    steps.forEach((s, k) => {
+      const g = `class="fade" style="--i:${k};--d:${(0.5 + i * 0.15).toFixed(2)}s"`;
+      d.text(s.kind.toUpperCase(), { font: "mono", size: 11, x: x + PAD, y: sy, fill: color[s.kind], ls: 1.2, attr: g });
+      s.lines.forEach((ln, j) => d.text(ln, { font: "body", size: 14, x: x + PAD + KW, y: sy + j * 21, fill: t.muted, attr: g }));
+      sy += s.lines.length * 21 + 14;
     });
-    const sk = r.skills.slice(0, 3).join(" · ");
-    d.text(sk.length > 34 ? r.skills.slice(0, 2).join(" · ") : sk, { font: "mono", size: 10, x: x + 18, y: top + 168, fill: t.muted });
+    if (r.repo) {
+      const w = d.text("VIEW THE WORK", { font: "mono", size: 11, x: x + PAD, y: y + h - 22, fill: t.cyan, ls: 1.2 });
+      d.arrow(x + PAD + w + 6, y + h - 22, "ne", t.cyan, 7);
+    }
     d.raw("</g>");
   });
   return d.toString();

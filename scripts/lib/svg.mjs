@@ -12,12 +12,18 @@ const FILES = {
   displayB: "space-grotesk-latin-700-normal.woff",
   mono: "jetbrains-mono-latin-400-normal.woff",
   monoM: "jetbrains-mono-latin-500-normal.woff",
+  serif: "instrument-serif-latin-400-normal.woff",
+  serifI: "instrument-serif-latin-400-italic.woff",
+  body: "inter-latin-400-normal.woff",
 };
 const fonts = {};
 for (const [k, f] of Object.entries(FILES)) {
   const b = fs.readFileSync(path.join(dir, f));
   fonts[k] = opentype.parse(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength));
 }
+// Plain cmap lookup, no GSUB shaping: Inter and Instrument Serif use lookup types opentype.js cannot run, and
+// Latin UI text needs no substitutions. Kerning still comes from getKerningValue.
+const glyphsOf = (font, str) => [...str].map((c) => font.charToGlyph(c));
 
 export const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 export const r1 = (n) => Math.round(n * 10) / 10;
@@ -41,7 +47,7 @@ function compactPath(cmds) {
 /** Width of a string in px (kerning + letter spacing). */
 export function measure(str, fontKey, size, ls = 0) {
   const font = fonts[fontKey];
-  const glyphs = font.stringToGlyphs(str);
+  const glyphs = glyphsOf(font, str);
   let w = 0;
   glyphs.forEach((g, i) => {
     w += g.advanceWidth;
@@ -65,9 +71,12 @@ export function wrap(str, fontKey, size, maxWidth, ls = 0) {
   return lines;
 }
 
+// Same tokens as the portfolio's globals.css (warm base, amber accent, teal secondary). The keys keep their v2 names
+// (lime / cyan) because the portfolio does the same: --color-lime is amber, --color-cyan is teal.
+// Light variant: warm paper with darker amber / teal so every text colour stays above 4.5:1.
 export const THEMES = {
-  dark: { name: "dark", base: "#07080b", surface: "#0e1117", line: "#1c2230", ink: "#e8ecf3", muted: "#8b93a7", lime: "#c6ff3d", cyan: "#3de0ff", onLime: "#07080b", cellEmpty: "#161b26" },
-  light: { name: "light", base: "#ffffff", surface: "#f6f8fa", line: "#d0d7de", ink: "#1f2328", muted: "#59636e", lime: "#4d7c0f", cyan: "#0e7490", onLime: "#ffffff", cellEmpty: "#e6eaee" },
+  dark: { name: "dark", base: "#0d0c0a", surface: "#151310", line: "#2a2620", ink: "#f2ede3", muted: "#9b9486", lime: "#f2b05e", cyan: "#5fd0b8", tool: "#ff8a65", observe: "#8fa8ff", onLime: "#0d0c0a", cellEmpty: "#1f1c18", faint: "#3a342c" },
+  light: { name: "light", base: "#fbf8f2", surface: "#f4eee4", line: "#e2d9c9", ink: "#1d1a16", muted: "#655e52", lime: "#9a560b", cyan: "#0f6e66", tool: "#b4441f", observe: "#4152b8", onLime: "#ffffff", cellEmpty: "#ebe3d5", faint: "#cfc4b1" },
 };
 
 export class Doc {
@@ -95,7 +104,7 @@ export class Doc {
   /** Emits one <g> per text run with integer glyph offsets (font units / 4); returns the width. */
   text(str, { font = "display", size = 14, x = 0, y = 0, fill, anchor = "start", ls = 0, opacity, collect, attr = "" } = {}) {
     const f = fonts[font];
-    const glyphs = f.stringToGlyphs(str);
+    const glyphs = glyphsOf(f, str);
     const upm = f.unitsPerEm;
     const width = measure(str, font, size, ls);
     const sx = anchor === "end" ? x - width : anchor === "middle" ? x - width / 2 : x;
@@ -103,6 +112,7 @@ export class Doc {
     let cx = 0; // in font units
     const out = [];
     glyphs.forEach((g, i) => {
+      if (!g.index && str[i] !== " ") console.warn(`missing glyph ${JSON.stringify(str[i])} in ${font}`);
       const gid = `${font}${g.index}`;
       if (g.path && g.path.commands.length) {
         if (!this.glyphs.has(gid)) this.glyphs.set(gid, compactPath(g.getPath(0, 0, upm).commands));
@@ -113,10 +123,31 @@ export class Doc {
     });
     const k = Math.round(((size * 4) / upm) * 10000) / 10000;
     const attrs = [fill ? `fill="${fill}"` : "", opacity !== undefined ? `opacity="${opacity}"` : ""].filter(Boolean).join(" ");
-    const g = `<g ${attrs}${attr ? ` ${attr}` : ""} transform="translate(${r1(sx)} ${r1(y)}) scale(${k})">${out.join("")}</g>`;
+    // Animated runs get an outer <g> for the CSS animation, so a CSS transform never replaces the placement transform.
+    const inner = `transform="translate(${r1(sx)} ${r1(y)}) scale(${k})">${out.join("")}</g>`;
+    const g = attr ? `<g ${attr}><g ${attrs} ${inner}</g>` : `<g ${attrs} ${inner}`;
     if (collect) return { markup: g, width };
     this.body.push(g);
     return width;
+  }
+
+  /** A line made of runs with different fonts/colours (e.g. a serif title with an italic accent word). Returns the width. */
+  runs(parts, { x = 0, y = 0, size = 14, attr = (i) => "" } = {}) {
+    let cx = x;
+    parts.forEach((p, i) => {
+      if (p.kernIn) cx -= size * 0.02; // tuck punctuation after an italic word (italic advance widths leave a visible gap)
+      cx += this.text(p.s, { font: p.font, size, x: cx, y, fill: p.fill, ls: p.ls || 0, attr: attr(i) });
+      if (p.gap !== false) cx += measure(" ", p.font, size);
+    });
+    return cx - x;
+  }
+
+  /** Small arrow drawn as a path (the Latin font subsets have no arrow glyphs). dir: "ne" (↗) or "w" (←). */
+  arrow(x, y, dir, color, size = 8) {
+    const k = size;
+    const d = dir === "w" ? `M${r1(x + k)},${r1(y)}H${r1(x)}M${r1(x + k * 0.4)},${r1(y - k * 0.4)}L${r1(x)},${r1(y)}L${r1(x + k * 0.4)},${r1(y + k * 0.4)}`
+      : `M${r1(x)},${r1(y)}L${r1(x + k)},${r1(y - k)}M${r1(x + k * 0.35)},${r1(y - k)}H${r1(x + k)}V${r1(y - k * 0.35)}`;
+    this.body.push(`<path d="${d}" fill="none" stroke="${color}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>`);
   }
 
   toString() {
@@ -149,8 +180,8 @@ export const ANIM_CSS = `
 @keyframes tick{0%{opacity:0}5%{opacity:1}30%{opacity:1}35%{opacity:0}100%{opacity:0}}
 @keyframes slot{0%,100%{opacity:1}}
 @keyframes blink{0%,50%{opacity:1}51%,100%{opacity:0}}
-@keyframes scan{from{transform:translateX(-80px)}to{transform:translateX(var(--w))}}
-@keyframes sweep{0%{transform:translateX(-140px)}60%,100%{transform:translateX(var(--w,560px))}}
+@keyframes scan{from{transform:translateX(-80px);opacity:1}to{transform:translateX(var(--w));opacity:1}}
+@keyframes sweep{0%{transform:translateX(-140px);opacity:1}60%,100%{transform:translateX(var(--w,560px));opacity:1}}
 @keyframes frame{0%,99%{opacity:1}100%{opacity:0}}
 .pulse{animation:pulse 2.4s ease-in-out infinite}
 .tw{animation:twinkle 3.2s ease-in-out infinite;animation-delay:calc(var(--i,0)*.37s)}
@@ -166,8 +197,8 @@ export const ANIM_CSS = `
 .cr.last{animation:blink 1.05s steps(1) infinite;animation-delay:calc(var(--i,0)*.11s + .9s);opacity:1}
 .tick{opacity:0;animation:tick 12s ease-in-out infinite;animation-delay:calc(var(--i,0)*4s)}
 .tick.first{opacity:1}
-.scan{animation:scan 7s ease-in-out infinite;animation-delay:2.5s}
-.sweep{animation:sweep 7s ease-in-out infinite;animation-delay:calc(var(--i,0)*1.3s + 3s)}
+.scan{opacity:0;animation:scan 7s ease-in-out infinite;animation-delay:2.5s}
+.sweep{opacity:0;animation:sweep 7s ease-in-out infinite;animation-delay:calc(var(--i,0)*1.3s + 3s)}
 .fr{opacity:0;animation:frame .08s steps(1);animation-delay:calc(var(--i,0)*.08s + var(--d,0s))}
 .fr.end{opacity:1;animation:fade .08s steps(1) backwards;animation-delay:calc(var(--i,0)*.08s + var(--d,0s))}
 `;
@@ -180,7 +211,7 @@ export function countFrames(n, steps = 14) {
 /** Sample a string's glyph outlines on a grid (nonzero winding): returns [[x, y], ...] pixel positions. */
 export function sampleText(str, { font = "displayB", size = 96, x = 0, y = 0, ls = 0, step = 5 } = {}) {
   const f = fonts[font];
-  const glyphs = f.stringToGlyphs(str);
+  const glyphs = glyphsOf(f, str);
   const scale = size / f.unitsPerEm;
   const polys = [];
   let cx = 0;

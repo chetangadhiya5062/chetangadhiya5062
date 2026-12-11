@@ -1,4 +1,4 @@
-import { ANIM_CSS, Doc, measure, r1, sampleText } from "./svg.mjs";
+import { ANIM_CSS, Doc, measure, r1 } from "./svg.mjs";
 
 const clip = (s, max) => (s.length > max ? s.slice(0, max - 1).trimEnd() + "…" : s);
 
@@ -16,119 +16,114 @@ function ago(iso, now) {
   return `${Math.round(s / (86400 * 30))}mo ago`;
 }
 
-/** What the status pill cycles through: the owner's status, the last commit, the latest article. */
-function tickerMessages(feed) {
-  const msgs = [{ k: "currently:", v: clip(feed.profile.status?.trim() || "building agentic systems", 40) }];
-  const commit = feed.latest.find((x) => x.type === "github");
-  if (commit) {
-    const [repo, ...rest] = commit.title.split(": ");
-    msgs.push({ k: "last commit:", v: clip(`${repo} · ${ago(commit.date, feed.generatedAt)}`, 40) });
-  }
-  const post = feed.latest.find((x) => x.type !== "github");
-  if (post) msgs.push({ k: post.type === "medium" ? "latest article:" : "latest post:", v: clip(post.title, 34) });
-  return msgs;
-}
+// Same tokens and (illustrative) probabilities as the portfolio's decoding hero.
+const NAME = [["Chet", 0.94], ["an", 0.97], ["Gadh", 0.88], ["iya", 0.99]];
+const GADH_CANDS = [["Gadh", 0.88], ["Gand", 0.05], ["Gad", 0.04], ["Gat", 0.03]];
 
+/** 01 · Decode: the name is produced token by token, with a live telemetry card beside it. */
 export function hero(theme, feed) {
-  const W = 1200, H = 300;
+  const W = 1200, H = 400;
   const d = new Doc(W, H, theme, {
     title: "Chetan Gadhiya — AI Engineer",
-    desc: "GenAI and agentic systems built to run in production. Forward Pass: input layer. Animated: the name assembles from dots, the headline streams in token by token.",
+    desc: "AI Engineer: agentic systems, RAG and LLMs built for production. The name is decoded token by token with its sampling probabilities, beside a live telemetry card.",
   });
-  d.css = ANIM_CSS;
   const t = theme;
+  d.css = ANIM_CSS + `
+@keyframes cands{0%{opacity:0;transform:translateY(6px)}12%,70%{opacity:1;transform:none}100%{opacity:0}}
+.cands{opacity:0;animation:cands 2.6s ease-out backwards;animation-delay:1.25s}
+.dtk{animation:fade .35s ease-out backwards;animation-delay:calc(var(--i,0)*.38s + .6s)}
+.orb{animation:spin 60s linear infinite;transform-origin:${1000}px ${150}px}
+@keyframes spin{to{transform:rotate(360deg)}}`;
 
-  d.raw(`<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16" fill="${t.base}" stroke="${t.line}"/>`);
+  d.raw(`<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="18" fill="${t.base}" stroke="${t.line}"/>`);
 
-  // --- background network: five layers, sparse synapses (right half) -------------------------
-  const rand = rng(42);
-  const layers = [4, 6, 6, 5, 3];
-  const xs = layers.map((_, i) => 700 + i * 112);
-  const nodes = layers.map((n, li) => Array.from({ length: n }, (_, i) => ({ x: xs[li], y: 40 + ((H - 80) * (i + 0.5)) / n })));
-  const lines = [];
-  for (let li = 0; li < layers.length - 1; li++)
-    for (const a of nodes[li]) for (const b of nodes[li + 1]) if (rand() < 0.28) lines.push(`M${r1(a.x)},${r1(a.y)}L${r1(b.x)},${r1(b.y)}`);
-  d.raw(`<path class="fade" style="--d:1.2s" d="${lines.join("")}" fill="none" stroke="${t.line}" stroke-width="1" opacity="${t.name === "dark" ? 0.55 : 0.6}"/>`);
-  const hot = nodes.map((col) => col[Math.floor(rand() * col.length)]);
-  const hotPath = `M${hot.map((p) => `${r1(p.x)},${r1(p.y)}`).join("L")}`;
-  d.raw(`<path id="hot" class="flow" d="${hotPath}" fill="none" stroke="${t.lime}" stroke-width="1.4" opacity="0.8"/>`);
-  nodes.flat().forEach((p) => d.raw(`<circle cx="${r1(p.x)}" cy="${r1(p.y)}" r="3" fill="${t.base}" stroke="${t.muted}" stroke-opacity="0.55"/>`));
-  hot.forEach((p, i) => d.raw(`<circle class="${i % 2 ? "pulse" : ""}" cx="${r1(p.x)}" cy="${r1(p.y)}" r="4" fill="${t.lime}"/>`));
-  // signals travelling the forward pass (SMIL; works in <img>, ignored when motion is reduced by the browser)
-  [0, 1.6].forEach((begin) =>
-    d.raw(`<circle r="4.5" opacity="0" fill="${t.cyan}"><animateMotion dur="3.2s" begin="${begin + 1.4}s" repeatCount="indefinite" rotate="auto"><mpath href="#hot"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="3.2s" begin="${begin + 1.4}s" repeatCount="indefinite"/></circle>`),
-  );
+  // --- background: a faint field of points, like the site's HeroField --------------------------
+  const rand = rng(7);
+  const pts = [];
+  for (let y = 24; y < H - 12; y += 22) for (let x = 24; x < W - 12; x += 22) if (rand() < 0.5) pts.push(`M${x} ${y}h0`);
+  d.raw(`<path d="${pts.join("")}" stroke="${t.faint}" stroke-width="1.6" stroke-linecap="round" opacity="${t.name === "dark" ? 0.55 : 0.6}"/>`);
+  // orbit rings behind the telemetry card (HeroOrb)
+  d.raw(`<g class="orb" fill="none">${[150, 118, 86].map((rr, i) => `<circle cx="1000" cy="150" r="${rr}" stroke="${i === 1 ? t.lime : t.line}" stroke-opacity="${i === 1 ? 0.35 : 0.9}" stroke-dasharray="${i === 1 ? "2 7" : "none"}"/>`).join("")}<circle cx="1000" cy="${150 - 118}" r="4" fill="${t.lime}"/><circle cx="${1000 + 150}" cy="150" r="3" fill="${t.cyan}"/></g>`);
 
-  // --- eyebrow --------------------------------------------------------------------------------
-  let ex = 48;
-  const eb = [];
-  ex += d.text("01", { font: "mono", size: 12, x: ex, y: 52, fill: t.lime, ls: 1.6, attr: 'class="fade"' }) + 14;
-  d.raw(`<rect class="fade" x="${ex}" y="47.5" width="36" height="1" fill="${t.line}"/>`);
-  ex += 50;
-  d.text("INPUT · THE FORWARD PASS BEGINS", { font: "mono", size: 12, x: ex, y: 52, fill: t.muted, ls: 1.6, attr: 'class="fade" style="--d:.15s"' });
-
-  // --- name: a field of dots that assembles, then shimmers ------------------------------------
-  const size = 98;
-  const names = ["CHETAN", "GADHIYA"];
-  const BAND = 36;
-  names.forEach((line, li) => {
-    const y = 158 + li * 88;
-    d.text(line, { font: "displayB", size, x: 44, y, ls: -1, fill: t.lime, opacity: t.name === "dark" ? 0.07 : 0.1 });
-    const pts = sampleText(line, { font: "displayB", size, x: 44, y, ls: -1, step: 5 });
-    const groups = new Map();
-    const cyan = new Map();
-    pts.forEach(([px, py], n) => {
-      const band = Math.floor((px - 44) / BAND);
-      const sub = (Math.floor(py / 5) + band) % 2;
-      const key = `${band}-${sub}`;
-      (groups.get(key) || groups.set(key, []).get(key)).push([px, py]);
-      if ((px * 7 + py * 13) % 11 === 0) (cyan.get(band) || cyan.set(band, []).get(band)).push([px, py]);
-    });
-    // zero-length segments with round caps draw as dots; relative moves keep the path data short
-    const dots = (pts) => { let lx = 0, ly = 0; return pts.map(([x, y], k) => { const r = k ? `m${x - lx} ${y - ly}h0` : `M${x} ${y}h0`; lx = x; ly = y; return r; }).join(""); };
-    [...groups].forEach(([key, segs]) => {
-      const [band, sub] = key.split("-").map(Number);
-      const i = band * 2 + sub + li * 3;
-      const dx = Math.round(180 + rand() * 360), dy = Math.round((rand() - 0.5) * 140);
-      d.raw(`<path class="asm" style="--i:${i};--dx:${dx}px;--dy:${dy}px" d="${dots(segs)}" stroke="${t.lime}" stroke-width="3.5" stroke-linecap="round"/>`);
-    });
-    [...cyan].forEach(([band, segs]) =>
-      d.raw(`<path class="tw" style="--i:${band + li * 5}" d="${dots(segs)}" stroke="${t.cyan}" stroke-width="4.4" stroke-linecap="round"/>`),
-    );
+  // --- prompt line ------------------------------------------------------------------------------
+  let x = 52;
+  x += d.text("01", { font: "mono", size: 12, x, y: 50, fill: t.lime, ls: 1.8, attr: 'class="fade"' }) + 12;
+  d.raw(`<rect class="fade" x="${x}" y="45.5" width="34" height="1" fill="${t.line}"/>`);
+  d.text("DECODE", { font: "mono", size: 12, x: x + 46, y: 50, fill: t.muted, ls: 1.8, attr: 'class="fade"' });
+  const q = "who builds production RAG and agentic systems?";
+  d.text("›", { font: "mono", size: 15, x: 52, y: 86, fill: t.lime });
+  let qx = 70;
+  q.split(" ").forEach((w, i) => {
+    qx += d.text(w, { font: "mono", size: 15, x: qx, y: 86, fill: t.muted, attr: `class="fade" style="--i:${(i * 0.6).toFixed(1)}"` }) + measure(" ", "mono", 15);
   });
 
-  d.text("Gandhinagar, India  ·  B.Tech CSE @ PDEU  ·  CGPA 8.71", { font: "mono", size: 12, x: 48, y: 280, fill: t.muted, attr: 'class="fade" style="--d:1.6s"' });
+  // --- the name, decoded token by token (serif, accent line italic amber) -----------------------
+  const size = 112;
+  const line1 = [NAME[0][0], NAME[1][0]], line2 = [NAME[2][0], NAME[3][0]];
+  let nx = 48;
+  line1.forEach((tok, i) => (nx += d.text(tok, { font: "serif", size, x: nx, y: 188, fill: t.ink, attr: `class="dtk" style="--i:${i}"` })));
+  nx = 48;
+  const gadhX = nx;
+  line2.forEach((tok, i) => (nx += d.text(tok, { font: "serifI", size, x: nx, y: 284, fill: t.lime, attr: `class="dtk" style="--i:${i + 2}"` })));
+  d.raw(`<rect class="cr last" style="--i:12" x="${r1(nx + 10)}" y="214" width="12" height="70" fill="${t.lime}" opacity=".9"/>`);
 
-  // --- headline streaming in token by token, with a caret that follows ------------------------
-  const hl = ["AI Engineer —", "GenAI & agentic systems", "built to run in production."];
-  const space = measure(" ", "displayM", 27);
-  let n = 0;
-  const totalTokens = hl.reduce((a, l) => a + l.split(" ").length, 0);
-  hl.forEach((line, i) => {
-    let x = 700;
-    const y = 92 + i * 36;
-    line.split(" ").forEach((word) => {
-      const w = d.text(word, { font: "displayM", size: 27, x, y, fill: i === 0 ? t.lime : t.ink, attr: `class="tk" style="--i:${n}"` });
-      d.raw(`<rect class="cr${n === totalTokens - 1 ? " last" : ""}" style="--i:${n}" x="${r1(x + w + 3)}" y="${y - 21}" width="9" height="25" fill="${t.lime}"/>`);
-      x += w + space;
-      n++;
-    });
+  // candidate box shown while "Gadh" is being sampled
+  const bx = gadhX + 250, by = 200;
+  d.raw(`<g class="cands"><rect x="${bx}" y="${by}" width="170" height="${GADH_CANDS.length * 22 + 14}" rx="8" fill="${t.surface}" stroke="${t.line}"/>`);
+  GADH_CANDS.forEach(([w, p], k) => {
+    const yy = by + 22 + k * 22;
+    d.text(w, { font: "mono", size: 11, x: bx + 12, y: yy, fill: k ? t.muted : t.ink });
+    d.text(p.toFixed(2), { font: "mono", size: 11, x: bx + 158, y: yy, fill: t.muted, anchor: "end" });
+    d.raw(`<rect x="${bx + 12}" y="${yy + 5}" width="146" height="2" rx="1" fill="${t.line}"/><rect x="${bx + 12}" y="${yy + 5}" width="${r1(146 * p)}" height="2" rx="1" fill="${k ? t.muted : t.lime}"/>`);
   });
+  d.raw("</g>");
 
-  // --- status ticker (cycles: status / last commit / latest article) --------------------------
-  const msgs = tickerMessages(feed);
-  const width = Math.max(...msgs.map((m) => measure(`${m.k} ${m.v}`, "mono", 12))) + 40;
-  d.raw(`<g class="fade" style="--d:1.8s"><rect x="700" y="214" width="${r1(width)}" height="30" rx="15" fill="${t.surface}" stroke="${t.line}"/><circle class="pulse" cx="718" cy="229" r="3.5" fill="${t.lime}"/></g>`);
-  msgs.forEach((m, i) => {
-    const wk = measure(m.k, "mono", 12);
-    d.text(m.k, { font: "mono", size: 12, x: 730, y: 233, fill: t.ink, attr: msgs.length > 1 ? `class="tick${i === 0 ? " first" : ""}" style="--i:${i}"` : "" });
-    d.text(m.v, { font: "mono", size: 12, x: 730 + wk + 7, y: 233, fill: t.muted, attr: msgs.length > 1 ? `class="tick${i === 0 ? " first" : ""}" style="--i:${i}"` : "" });
+  // probability chips
+  let cx = 52;
+  NAME.forEach(([tok, p], i) => {
+    const w = measure(tok, "mono", 12) + measure(` p=${p.toFixed(2)}`, "mono", 12) + 22;
+    d.raw(`<g class="pop" style="--i:${i};--d:2.2s"><rect x="${r1(cx)}" y="306" width="${r1(w)}" height="26" rx="6" fill="${t.surface}" stroke="${t.line}"/></g>`);
+    const tw = d.text(tok, { font: "mono", size: 12, x: cx + 11, y: 323, fill: t.ink, attr: `class="pop" style="--i:${i};--d:2.2s"` });
+    d.text(` p=${p.toFixed(2)}`, { font: "mono", size: 12, x: cx + 11 + tw, y: 323, fill: t.cyan, attr: `class="pop" style="--i:${i};--d:2.2s"` });
+    cx += w + 8;
   });
-  if (feed.profile.openToWork) {
-    const px = 700 + width + 12;
-    const w = measure("open to work", "mono", 12) + 28;
-    d.raw(`<g class="fade" style="--d:2s"><rect x="${r1(px)}" y="214" width="${r1(w)}" height="30" rx="15" fill="none" stroke="${t.lime}" stroke-opacity="0.6"/></g>`);
-    d.text("open to work", { font: "mono", size: 12, x: px + 14, y: 233, fill: t.lime, attr: 'class="fade" style="--d:2s"' });
-  }
+  d.raw(`<g class="fade" style="--d:2.6s">`);
+  d.arrow(cx + 6, 319, "w", t.muted, 9);
+  d.raw("</g>");
+  d.text("sampled token · probability", { font: "mono", size: 12, x: cx + 22, y: 323, fill: t.muted, attr: 'class="fade" style="--d:2.6s"' });
+
+  // role line
+  const role = [
+    { s: "AI Engineer —", font: "display", fill: t.ink },
+    { s: "agentic systems, RAG & LLMs built for", font: "display", fill: t.ink },
+    { s: "production.", font: "display", fill: t.lime },
+  ];
+  d.runs(role, { x: 52, y: 370, size: 24, attr: (i) => `class="fade" style="--d:${(2.8 + i * 0.25).toFixed(2)}s"` });
+
+  // --- live telemetry card --------------------------------------------------------------------
+  const s = feed.stats;
+  const commit = feed.latest.find((it) => it.type === "github");
+  const post = feed.latest.find((it) => it.type !== "github");
+  const rows = [
+    ["status", feed.profile.openToWork ? "open to work" : "heads down"],
+    ["now", clip(feed.profile.status?.trim() || "building agentic systems", 30)],
+    ...(commit ? [["last commit", ago(commit.date, feed.generatedAt)]] : []),
+    ...(s.githubContributions365 > 0 ? [["commits, 365d", String(s.githubContributions365)]] : []),
+    ["leetcode solved", String(s.leetcodeSolved)],
+    ...(post ? [[post.type === "medium" ? "latest article" : "latest post", ago(post.date, feed.generatedAt)]] : []),
+  ];
+  const CX = 836, CY = 52, CW = 328, RH = 34;
+  const CH = 56 + rows.length * RH + 36;
+  d.raw(`<g class="rise" style="--d:1.4s"><rect x="${CX}" y="${CY}" width="${CW}" height="${CH}" rx="16" fill="${t.surface}" stroke="${t.line}"/>`);
+  d.raw(`<circle class="pulse" cx="${CX + 26}" cy="${CY + 30}" r="3.5" fill="${t.lime}"/>`);
+  d.text("LIVE TELEMETRY", { font: "mono", size: 11, x: CX + 38, y: CY + 34, fill: t.muted, ls: 1.6 });
+  rows.forEach(([k, v], i) => {
+    const y = CY + 56 + i * RH;
+    d.raw(`<path d="M${CX + 22},${y} H${CX + CW - 22}" stroke="${t.line}"/>`);
+    d.text(k.toUpperCase(), { font: "mono", size: 11, x: CX + 22, y: y + 22, fill: t.muted, ls: 1 });
+    d.text(v, { font: "mono", size: 12, x: CX + CW - 22, y: y + 22, fill: k === "status" && feed.profile.openToWork ? t.lime : t.ink, anchor: "end" });
+  });
+  d.text("Gandhinagar, Gujarat, India", { font: "mono", size: 11, x: CX + 22, y: CY + CH - 18, fill: t.muted });
+  d.raw("</g>");
   return d.toString();
 }
