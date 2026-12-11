@@ -104,4 +104,4 @@ I build AI systems that are meant to run in production, not just look good in a 
 
 ---
 
-<div align="center"><sub>built as a forward pass · auto-updated 2026-12-10 · source → <a href="https://chetangadhiya.vercel.app">chetangadhiya.vercel.app</a></sub></div>
+<div align="center"><sub>built as a forward pass · auto-updated 2026-12-11 · source → <a href="https://chetangadhiya.vercel.app">chetangadhiya.vercel.app</a></sub></div>
