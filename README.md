@@ -3,7 +3,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-  <img alt="Chetan Gadhiya — AI Engineer. GenAI and agentic systems built to run in production." src="assets/hero-dark.svg" width="100%">
+  <img alt="Chetan Gadhiya — AI Engineer: agentic systems, RAG and LLMs built for production. The name is decoded token by token, beside a live telemetry card." src="assets/hero-dark.svg" width="100%">
 </picture>
 
 **[Portfolio](https://chetangadhiya.vercel.app)** · **[Resume](https://chetangadhiya.vercel.app/resume)** · [LinkedIn](https://www.linkedin.com/in/chetan-gadhiya-4923a6284) · [X](https://x.com/chetan_gadhiya7) · [Medium](https://medium.com/@ChetanGadhiy017) · [LeetCode](https://leetcode.com/u/chetangadhiya4939/) · [Email](mailto:chetan.certi.001@gmail.com)
@@ -17,7 +17,55 @@ I build AI systems that are meant to run in production, not just look good in a 
 - **Published:** co-author at ICCMSE 2026 on leakage-free diabetic readmission prediction
 - **Looking for:** AI Engineer / ML Engineer / GenAI Engineer roles
 
-## Attention
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/heads/embed-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/heads/embed-light.svg">
+  <img alt="02 · Embed · text becomes vectors: What I know, as a map you can walk." src="assets/heads/embed-dark.svg" width="100%">
+</picture>
+
+The concepts I work with, stacked from models down to fundamentals. On the site they are a live embedding map: hover one and everything related lights up, scored by real cosine similarity. **[Walk the map →](https://chetangadhiya.vercel.app/#about)**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/skills-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/skills-light.svg">
+  <img alt="Skills as a six-layer stack. AI / ML: Machine Learning, Deep Learning, RL, NLP, LLMs, RAG, QLoRA / LoRA, Hugging Face, LLM evaluation. GenAI & Agentic: Multi-Agent, AI Agents, CrewAI, LangGraph, MCP, Gemini, Llama 3, Ollama, AWS Bedrock, OpenRouter. AI Engineering: Prompt Engineering, Pydantic, FastAPI, Vector DBs (Qdrant), pgvector, Temporal, REST, WebSockets. Data & Distributed: Kafka, Spark, PostgreSQL, MongoDB, MySQL. Programming & Tools: Python, SQL, Docker, Git/GitHub, CI. Core CS: DSA, Problem solving." src="assets/skills-dark.svg" width="100%">
+</picture>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/heads/retrieve-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/heads/retrieve-light.svg">
+  <img alt="03 · Retrieve · RAG on my own work: Don't read it. Query it." src="assets/heads/retrieve-dark.svg" width="100%">
+</picture>
+
+The portfolio runs retrieval over everything on it, in your browser: see which chunks come back, how they are scored (BM25 + cosine), and the grounded answer with citations. **[Ask my work →](https://chetangadhiya.vercel.app/#ask)**
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/heads/reason-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/heads/reason-light.svg">
+  <img alt="04 · Reason · agent traces: Every role, as a run that finished." src="assets/heads/reason-dark.svg" width="100%">
+</picture>
+
+Plan, act, observe, deliver.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/experience-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/experience-light.svg">
+  <img alt="Experience as agent traces. May 2026 – Jul 2026: Research & Innovation Intern, HNNOIX India Pvt. Ltd. (NeuroFlow AI). Dec 2024 – Jun 2025: Freelance Generative AI Engineer, Independent. Sep 2024 – Apr 2026: AI-ML Committee Member, Encode PDEU. Dec 2024 – Jan 2025: Python Development Intern, Cognifyz Technologies." src="assets/experience-dark.svg" width="100%">
+</picture>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/heads/act-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/heads/act-light.svg">
+  <img alt="05 · Act · attention: Seven systems. Each one attends to a different problem." src="assets/heads/act-dark.svg" width="100%">
+</picture>
 
 <table>
 <tr><td width="50%" valign="top" align="center"><a href="https://chetangadhiya.vercel.app/projects/freight-exception-copilot"><picture>
@@ -56,27 +104,31 @@ I build AI systems that are meant to run in production, not just look good in a 
 
 <sub>Freight Exception Copilot, VulnRefine and Diabetic Readmission are private repositories: the cards link to their case studies, and I'm happy to walk through the code. AetherMail and Truth AI were built with teammates. All case studies: [chetangadhiya.vercel.app](https://chetangadhiya.vercel.app/#projects).</sub>
 
-## Hidden layers
+<br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/experience-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/experience-light.svg">
-  <img alt="Experience as connected layers: Encode PDEU, Cognifyz Technologies, freelance GenAI engineering, and HNNOIX NeuroFlow AI." src="assets/experience-dark.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/heads/serve-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/heads/serve-light.svg">
+  <img alt="06 · Serve · platform design: How an AI platform is put together." src="assets/heads/serve-dark.svg" width="100%">
 </picture>
 
-## Publications
-
-- **[Patient-Level Evaluation of Gradient-Boosted Ensembles for Diabetic Readmission Prediction](https://chetangadhiya.vercel.app/projects/readmission-prediction)**<br>V. Pandya, D. P. Singh, C. Gadhiya · *ICCMSE 2026 & 28th GAMS Annual Conference, PDEU* · Nov 2026<br><sub>Leakage-free pipeline on 101,766 encounters with patient-grouped splits and an out-of-fold XGBoost / LightGBM / CatBoost stack: 0.695 ROC-AUC on 14,038 held-out patients, with exact SHAP attributions for the full stack.</sub>
-
-## Parameters
+The six-layer architecture behind NeuroFlow AI, the platform I built core runtimes for at HNNOIX.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/skills-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/skills-light.svg">
-  <img alt="Skills as a six-layer stack. AI / ML: Machine Learning, Deep Learning, RL, NLP, LLMs, RAG, QLoRA / LoRA, Hugging Face, LLM evaluation. GenAI & Agentic: Multi-Agent, AI Agents, CrewAI, LangGraph, MCP, Gemini, Llama 3, Ollama, AWS Bedrock, OpenRouter. AI Engineering: Prompt Engineering, Pydantic, FastAPI, Vector DBs (Qdrant), pgvector, Temporal, REST, WebSockets. Data & Distributed: Kafka, Spark, PostgreSQL, MongoDB, MySQL. Programming & Tools: Python, SQL, Docker, Git/GitHub, CI. Core CS: DSA, Problem solving." src="assets/skills-dark.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/system-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/system-light.svg">
+  <img alt="NeuroFlow AI platform layers. L6 API: REST + WebSocket API, Typed schemas. L5 Application services: Workflow engine, Prompt runtime, Evaluation hooks. L4 Platform runtime: LLM gateway, RAG runtime, AI memory layer, Knowledge graph, Agent runtime, Tool / MCP gateway. L3 Plugins: Tool plugins, Ingestion + chunking. L2 Infrastructure adapters: Vector store, Relational store, Event stream, Model providers. L1 Core ports: Interfaces first, Dependency injection, Structured observability. Requests flow down through the layers; dependencies point inward." src="assets/system-dark.svg" width="100%">
 </picture>
 
-## Training loop
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/heads/monitor-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/heads/monitor-light.svg">
+  <img alt="07 · Monitor · training telemetry: It never stops training." src="assets/heads/monitor-dark.svg" width="100%">
+</picture>
+
+GitHub, LeetCode, Medium and posts, merged into one live signal. Refreshed automatically every six hours.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
@@ -84,7 +136,13 @@ I build AI systems that are meant to run in production, not just look good in a 
   <img alt="Live activity: 0 GitHub contributions in 365 days, 233 LeetCode problems solved, 34-day streak, 4 Medium articles, and a unified 26-week heatmap." src="assets/stats-dark.svg" width="100%">
 </picture>
 
-## Output logits
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/heads/output-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/heads/output-light.svg">
+  <img alt="08 · Output · what I publish: What I write and say in public." src="assets/heads/output-dark.svg" width="100%">
+</picture>
 
 <!-- FEED:START -->
 - `medium` · 2026-12-10 · [Can a small local model find and fix security bugs? What I learned fine-tuning a 7B model](https://dispatch.jsipe.com/can-a-small-local-model-find-and-fix-security-bugs-what-i-learned-fine-tuning-a-7b-model-d7778a8ef837)
@@ -93,14 +151,38 @@ I build AI systems that are meant to run in production, not just look good in a 
 - `medium` · 2025-04-22 · [When Tech Meets Laziness: Are We Losing the Drive to Do Things Ourselves?](https://medium.com/@ChetanGadhiy017/when-tech-meets-laziness-are-we-losing-the-drive-to-do-things-ourselves-e019bfca4783)
 <!-- FEED:END -->
 
-## Regularization
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/heads/evaluation-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/heads/evaluation-light.svg">
+  <img alt="09 · Eval · proof: Numbers that open to a receipt." src="assets/heads/evaluation-dark.svg" width="100%">
+</picture>
+
+The paper, the results and the credentials behind the numbers. Every certificate and photo is linked on the site: **[See the receipts →](https://chetangadhiya.vercel.app/#evaluation)**
+
+**Published**
+
+- **[Patient-Level Evaluation of Gradient-Boosted Ensembles for Diabetic Readmission Prediction](https://chetangadhiya.vercel.app/projects/readmission-prediction)**<br>V. Pandya, D. P. Singh, C. Gadhiya · *ICCMSE 2026 & 28th GAMS Annual Conference, PDEU* · Nov 2026<br><sub>Leakage-free pipeline on 101,766 encounters with patient-grouped splits and an out-of-fold XGBoost / LightGBM / CatBoost stack: 0.695 ROC-AUC on 14,038 held-out patients, with exact SHAP attributions for the full stack.</sub>
+
+**Built and shipped under pressure**
 
 - Code4Cause 2.0 (NSUT): selected among **1,200+** teams
 - Smart India Hackathon: **top 25** in internal rounds, 2024 and 2025
 - IEEE AIMV 2025: Lead Student Volunteer, **160+** papers and a **35-member** team
 - GenAI Exchange Hackathon: Truth AI with team AI Gyani
 
-<sub>Certifications: OCI Foundations Associate · AWS Generative AI Developer · NPTEL Deep Learning (IIT Ropar) · ISRO-IIRS AI/ML for Geodata Analysis</sub>
+**Credentials:** OCI Foundations Associate · AWS Generative AI Developer · NPTEL Deep Learning (IIT Ropar) · ISRO-IIRS AI/ML for Geodata Analysis
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/heads/deploy-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/heads/deploy-light.svg">
+  <img alt="10 · Deploy · inference: Ask a question. Get a real answer." src="assets/heads/deploy-dark.svg" width="100%">
+</picture>
+
+I'm open to AI Engineer / ML Engineer / GenAI Engineer roles. Reach out and I'll reply personally: **[chetan.certi.001@gmail.com](mailto:chetan.certi.001@gmail.com)** · [Portfolio](https://chetangadhiya.vercel.app) · [Resume](https://chetangadhiya.vercel.app/resume)
 
 ---
 

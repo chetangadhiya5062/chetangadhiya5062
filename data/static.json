@@ -23,74 +23,48 @@
   ],
   "experience": [
     {
-      "id": "encode",
-      "start": "2024-09",
-      "period": "Sep 2024 – Apr 2026",
-      "title": [
-        "AI-ML Committee",
-        "Member"
-      ],
-      "org": "Encode PDEU",
-      "skills": [
-        "Machine Learning",
-        "Deep Learning"
-      ],
-      "repo": null
+      "id": "hnnoix",
+      "title": "Research & Innovation Intern",
+      "org": "HNNOIX India Pvt. Ltd. (NeuroFlow AI)",
+      "place": "Gurugram",
+      "period": "May 2026 – Jul 2026",
+      "repo": "https://github.com/chetangadhiya5062/NeuroFlow-AI",
+      "bullets": [
+        "Contributed to NeuroFlow AI, a production-grade AI Operating Platform for autonomous agents, RAG, knowledge graphs, workflow orchestration and enterprise AI apps.",
+        "Engineered reusable AI infrastructure: provider-agnostic LLM Gateway, RAG Runtime, AI Memory Layer, Knowledge Base, and modular runtimes for agent execution, prompt orchestration and retrieval.",
+        "Applied Clean Architecture, SOLID, interface-first design, structured observability, automated testing, CI and containerized deployment."
+      ]
     },
     {
       "id": "freelance",
-      "start": "2024-12",
-      "period": "Dec 2024 – Jun 2025",
-      "title": [
-        "Freelance",
-        "GenAI Engineer"
-      ],
+      "title": "Freelance Generative AI Engineer",
       "org": "Independent",
-      "skills": [
-        "CrewAI",
-        "Gemini",
-        "Pydantic",
-        "FastAPI",
-        "AWS Bedrock",
-        "RAG",
-        "Multi-Agent Systems"
-      ],
-      "repo": null
+      "period": "Dec 2024 – Jun 2025",
+      "bullets": [
+        "Built 2 AI systems (multi-agent + RAG) for automated fact verification and knowledge-grounded QA.",
+        "CrewAI multi-agent pipeline (Gemini, SerperDev, Pydantic, FastAPI): claim extraction, web research, structured verdicts, confidence scoring, citations.",
+        "Cut inference overhead 15% via conditional processing and workflow optimisation.",
+        "RAG pipeline on AWS Bedrock: embedding retrieval, semantic search, prompt engineering."
+      ]
+    },
+    {
+      "id": "encode",
+      "title": "AI-ML Committee Member",
+      "org": "Encode PDEU",
+      "period": "Sep 2024 – Apr 2026",
+      "bullets": [
+        "AI/ML projects, workshops, hackathons and peer learning."
+      ]
     },
     {
       "id": "cognifyz",
-      "start": "2024-12",
-      "period": "Dec 2024 – Jan 2025",
-      "title": [
-        "Python Development",
-        "Intern"
-      ],
+      "title": "Python Development Intern",
       "org": "Cognifyz Technologies",
-      "skills": [
-        "Python",
-        "SQL",
-        "Git/GitHub"
-      ],
-      "repo": "https://github.com/chetangadhiya5062/Cognifyz_Internship"
-    },
-    {
-      "id": "hnnoix",
-      "start": "2026-05",
-      "period": "May 2026 – Jul 2026",
-      "title": [
-        "Research & Innovation",
-        "Intern"
-      ],
-      "org": "HNNOIX · NeuroFlow AI",
-      "skills": [
-        "LLMs",
-        "RAG",
-        "AI Agents",
-        "FastAPI",
-        "Docker",
-        "Python"
-      ],
-      "repo": "https://github.com/chetangadhiya5062/NeuroFlow-AI"
+      "period": "Dec 2024 – Jan 2025",
+      "repo": "https://github.com/chetangadhiya5062/Cognifyz_Internship",
+      "bullets": [
+        "Automation, data-processing and validation utilities, and scraping tools."
+      ]
     }
   ],
   "projects": [
@@ -113,7 +87,8 @@
         "label": "unauthorized writes · injection tests"
       },
       "url": "https://chetangadhiya.vercel.app/projects/freight-exception-copilot",
-      "caseStudy": "https://chetangadhiya.vercel.app/projects/freight-exception-copilot"
+      "caseStudy": "https://chetangadhiya.vercel.app/projects/freight-exception-copilot",
+      "featured": true
     },
     {
       "index": 2,
@@ -133,7 +108,8 @@
         "label": "up from 0.745 · FPR 26% to 2.5%"
       },
       "url": "https://chetangadhiya.vercel.app/projects/vulnrefine",
-      "caseStudy": "https://chetangadhiya.vercel.app/projects/vulnrefine"
+      "caseStudy": "https://chetangadhiya.vercel.app/projects/vulnrefine",
+      "featured": true
     },
     {
       "index": 3,
@@ -154,7 +130,8 @@
         "label": "ROC-AUC · 14,038 held-out patients"
       },
       "url": "https://chetangadhiya.vercel.app/projects/readmission-prediction",
-      "caseStudy": "https://chetangadhiya.vercel.app/projects/readmission-prediction"
+      "caseStudy": "https://chetangadhiya.vercel.app/projects/readmission-prediction",
+      "featured": true
     },
     {
       "index": 4,
@@ -174,7 +151,8 @@
         "label": "reward shaping"
       },
       "url": "https://github.com/chetangadhiya5062/open-env-nuclei",
-      "caseStudy": "https://chetangadhiya.vercel.app/projects/openenv"
+      "caseStudy": "https://chetangadhiya.vercel.app/projects/openenv",
+      "featured": false
     },
     {
       "index": 5,
@@ -194,7 +172,8 @@
         "label": "embeddings · 6 agent tools"
       },
       "url": "https://github.com/chetangadhiya5062/autonomous_mail",
-      "caseStudy": "https://chetangadhiya.vercel.app/projects/aethermail"
+      "caseStudy": "https://chetangadhiya.vercel.app/projects/aethermail",
+      "featured": false
     },
     {
       "index": 6,
@@ -214,7 +193,8 @@
         "label": "clean architecture"
       },
       "url": "https://github.com/chetangadhiya5062/NeuroFlow-AI",
-      "caseStudy": "https://chetangadhiya.vercel.app/projects/neuroflow-ai"
+      "caseStudy": "https://chetangadhiya.vercel.app/projects/neuroflow-ai",
+      "featured": false
     },
     {
       "index": 7,
@@ -234,7 +214,8 @@
         "label": "inference overhead"
       },
       "url": "https://github.com/chetangadhiya5062/misinformation_ai",
-      "caseStudy": "https://chetangadhiya.vercel.app/projects/truth-ai"
+      "caseStudy": "https://chetangadhiya.vercel.app/projects/truth-ai",
+      "featured": false
     }
   ],
   "skills": [
@@ -335,5 +316,63 @@
     "AWS Generative AI Developer",
     "NPTEL Deep Learning (IIT Ropar)",
     "ISRO-IIRS AI/ML for Geodata Analysis"
+  ],
+  "system": [
+    {
+      "n": "L6",
+      "name": "API",
+      "nodes": [
+        "REST + WebSocket API",
+        "Typed schemas"
+      ]
+    },
+    {
+      "n": "L5",
+      "name": "Application services",
+      "nodes": [
+        "Workflow engine",
+        "Prompt runtime",
+        "Evaluation hooks"
+      ]
+    },
+    {
+      "n": "L4",
+      "name": "Platform runtime",
+      "nodes": [
+        "LLM gateway",
+        "RAG runtime",
+        "AI memory layer",
+        "Knowledge graph",
+        "Agent runtime",
+        "Tool / MCP gateway"
+      ]
+    },
+    {
+      "n": "L3",
+      "name": "Plugins",
+      "nodes": [
+        "Tool plugins",
+        "Ingestion + chunking"
+      ]
+    },
+    {
+      "n": "L2",
+      "name": "Infrastructure adapters",
+      "nodes": [
+        "Vector store",
+        "Relational store",
+        "Event stream",
+        "Model providers"
+      ]
+    },
+    {
+      "n": "L1",
+      "name": "Core ports",
+      "nodes": [
+        "Interfaces first",
+        "Dependency injection",
+        "Structured observability"
+      ]
+    }
   ]
 }
