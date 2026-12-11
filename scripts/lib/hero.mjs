@@ -18,7 +18,13 @@ function ago(iso, now) {
 
 // Same tokens and (illustrative) probabilities as the portfolio's decoding hero.
 const NAME = [["Chet", 0.94], ["an", 0.97], ["Gadh", 0.88], ["iya", 0.99]];
-const GADH_CANDS = [["Gadh", 0.88], ["Gand", 0.05], ["Gad", 0.04], ["Gat", 0.03]];
+const STEPS = [
+  { ctx: "", cands: [["Chet", 0.94], ["Chat", 0.03], ["Che", 0.02], ["Chen", 0.01]] },
+  { ctx: "Chet", cands: [["an", 0.97], ["en", 0.02], ["ana", 0.01]] },
+  { ctx: "Chetan", cands: [["Gadh", 0.88], ["Gand", 0.05], ["Gad", 0.04], ["Gat", 0.03]] },
+  { ctx: "Chetan Gadh", cands: [["iya", 0.99], ["ia", 0.01]] },
+];
+const STEP_S = 3.2;
 
 /** 01 · Decode: the name is produced token by token, with a live telemetry card beside it. */
 export function hero(theme, feed) {
@@ -29,8 +35,9 @@ export function hero(theme, feed) {
   });
   const t = theme;
   d.css = ANIM_CSS + `
-@keyframes cands{0%{opacity:0;transform:translateY(6px)}12%,70%{opacity:1;transform:none}100%{opacity:0}}
-.cands{opacity:0;animation:cands 2.6s ease-out backwards;animation-delay:1.25s}
+@keyframes st{0%{opacity:0}2%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+.st{opacity:0;animation:st ${STEPS.length * STEP_S}s linear infinite backwards;animation-delay:calc(var(--s)*${STEP_S}s + 3s)}
+.st.rest{opacity:1}
 .dtk{animation:fade .35s ease-out backwards;animation-delay:calc(var(--i,0)*.38s + .6s)}
 .orb{animation:spin 60s linear infinite;transform-origin:${1000}px ${150}px}
 @keyframes spin{to{transform:rotate(360deg)}}`;
@@ -67,16 +74,26 @@ export function hero(theme, feed) {
   line2.forEach((tok, i) => (nx += d.text(tok, { font: "serifI", size, x: nx, y: 284, fill: t.lime, attr: `class="dtk" style="--i:${i + 2}"` })));
   d.raw(`<rect class="cr last" style="--i:12" x="${r1(nx + 10)}" y="214" width="12" height="70" fill="${t.lime}" opacity=".9"/>`);
 
-  // candidate box shown while "Gadh" is being sampled
-  const bx = gadhX + 250, by = 200;
-  d.raw(`<g class="cands"><rect x="${bx}" y="${by}" width="170" height="${GADH_CANDS.length * 22 + 14}" rx="8" fill="${t.surface}" stroke="${t.line}"/>`);
-  GADH_CANDS.forEach(([w, p], k) => {
-    const yy = by + 22 + k * 22;
-    d.text(w, { font: "mono", size: 11, x: bx + 12, y: yy, fill: k ? t.muted : t.ink });
-    d.text(p.toFixed(2), { font: "mono", size: 11, x: bx + 158, y: yy, fill: t.muted, anchor: "end" });
-    d.raw(`<rect x="${bx + 12}" y="${yy + 5}" width="146" height="2" rx="1" fill="${t.line}"/><rect x="${bx + 12}" y="${yy + 5}" width="${r1(146 * p)}" height="2" rx="1" fill="${k ? t.muted : t.lime}"/>`);
-  });
+  // next-token panel: fills the space between the name and the telemetry card and replays the decoding,
+  // one step at a time, like the candidate pop-ups on the site (the probabilities are illustrative there too)
+  const DX = 476, DY = 104, DW = 300, DH = 196;
+  d.raw(`<g class="fade" style="--d:2s"><rect x="${DX}" y="${DY}" width="${DW}" height="${DH}" rx="14" fill="${t.surface}" stroke="${t.line}"/>`);
   d.raw("</g>");
+  STEPS.forEach((st, si) => {
+    d.raw(`<g class="st${si === 2 ? " rest" : ""}" style="--s:${si}">`);
+    d.text(`NEXT TOKEN · STEP ${si + 1}/${STEPS.length}`, { font: "mono", size: 10, x: DX + 18, y: DY + 26, fill: t.muted, ls: 1.4 });
+    const cw = d.text(st.ctx || "<bos>", { font: "mono", size: 13, x: DX + 18, y: DY + 52, fill: st.ctx ? t.ink : t.muted });
+    d.raw(`<rect x="${r1(DX + 18 + cw + 4)}" y="${DY + 40}" width="8" height="15" fill="${t.lime}"/>`);
+    st.cands.forEach(([w, p], k) => {
+      const y = DY + 80 + k * 23;
+      d.text(w, { font: "mono", size: 12, x: DX + 18, y, fill: k ? t.muted : t.lime });
+      d.text(p.toFixed(2), { font: "mono", size: 12, x: DX + DW - 18, y, fill: k ? t.muted : t.ink, anchor: "end" });
+      const bx = DX + 84, bw = DW - 84 - 60;
+      d.raw(`<rect x="${bx}" y="${y - 7}" width="${bw}" height="4" rx="2" fill="${t.line}"/><rect x="${bx}" y="${y - 7}" width="${r1(Math.max(2, bw * p))}" height="4" rx="2" fill="${k ? t.muted : t.lime}"/>`);
+    });
+    d.text("greedy · top-1 token kept", { font: "mono", size: 10, x: DX + 18, y: DY + DH - 14, fill: t.cyan });
+    d.raw("</g>");
+  });
 
   // probability chips
   let cx = 52;

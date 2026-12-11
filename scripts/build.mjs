@@ -11,9 +11,12 @@ import { skills } from "./lib/skills.mjs";
 import { loadFeed } from "./lib/feed.mjs";
 import { sectionHead } from "./lib/section-head.mjs";
 import { system } from "./lib/system.mjs";
+import { latentMap } from "./lib/latent.mjs";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const S = JSON.parse(fs.readFileSync(path.join(root, "data", "static.json"), "utf8"));
+// Concept embeddings exported from the portfolio (concepts.ts + generated/latent.json); see data/latent.json "source".
+const LATENT = JSON.parse(fs.readFileSync(path.join(root, "data", "latent.json"), "utf8"));
 const out = (rel, content) => {
   const f = path.join(root, rel);
   fs.mkdirSync(path.dirname(f), { recursive: true });
@@ -53,6 +56,7 @@ for (const theme of Object.values(THEMES)) {
   changed += out(`assets/stats-${n}.svg`, stats(theme, feed));
   changed += out(`assets/skills-${n}.svg`, skills(theme, S.skills));
   changed += out(`assets/system-${n}.svg`, system(theme, S.system));
+  changed += out(`assets/latent-${n}.svg`, latentMap(theme, LATENT));
   for (const [id, h] of Object.entries(HEADS)) changed += out(`assets/heads/${id}-${n}.svg`, sectionHead(theme, h));
   for (const p of S.projects) changed += out(`assets/projects/${p.slug}-${n}.svg`, projectCard(theme, p));
 }
@@ -128,7 +132,11 @@ I build AI systems that are meant to run in production, not just look good in a 
 
 ${head("embed")}
 
-The concepts I work with, stacked from models down to fundamentals. On the site they are a live embedding map: hover one and everything related lights up, scored by real cosine similarity. **[Walk the map →](${site}/#about)**
+Every concept I work with, embedded and projected to 2-D. The map visits a few of them in turn and lights up their nearest neighbours with real cosine scores; on the site you hover or tap any word to do the same. **[Walk the live map →](${site}/#about)**
+
+${pic("assets/latent", "Concept map: 54 concepts embedded with all-MiniLM-L6-v2. It visits RAG, AI agents, LLMs, embeddings, reinforcement learning and MCP in turn, lighting up each one's nearest neighbours with their cosine similarity.", 'width="100%"')}
+
+The same concepts as a stack, from models down to fundamentals:
 
 ${pic("assets/skills", alt(`Skills as a six-layer stack. ${S.skills.map((g) => `${g.label}: ${g.skills.join(", ")}`).join(". ")}.`), 'width="100%"')}
 
