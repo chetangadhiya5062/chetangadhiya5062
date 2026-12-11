@@ -25,7 +25,15 @@ I build AI systems that are meant to run in production, not just look good in a 
   <img alt="02 · Embed · text becomes vectors: What I know, as a map you can walk." src="assets/heads/embed-dark.svg" width="100%">
 </picture>
 
-The concepts I work with, stacked from models down to fundamentals. On the site they are a live embedding map: hover one and everything related lights up, scored by real cosine similarity. **[Walk the map →](https://chetangadhiya.vercel.app/#about)**
+Every concept I work with, embedded and projected to 2-D. The map visits a few of them in turn and lights up their nearest neighbours with real cosine scores; on the site you hover or tap any word to do the same. **[Walk the live map →](https://chetangadhiya.vercel.app/#about)**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/latent-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/latent-light.svg">
+  <img alt="Concept map: 54 concepts embedded with all-MiniLM-L6-v2. It visits RAG, AI agents, LLMs, embeddings, reinforcement learning and MCP in turn, lighting up each one's nearest neighbours with their cosine similarity." src="assets/latent-dark.svg" width="100%">
+</picture>
+
+The same concepts as a stack, from models down to fundamentals:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/skills-dark.svg">
