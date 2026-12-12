@@ -141,7 +141,7 @@ GitHub, LeetCode, Medium and posts, merged into one live signal. Refreshed autom
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg">
-  <img alt="Live activity: 0 GitHub contributions in 365 days, 233 LeetCode problems solved, 34-day streak, 4 Medium articles, and a unified 26-week heatmap." src="assets/stats-dark.svg" width="100%">
+  <img alt="Live activity: 432 GitHub contributions in 365 days, 233 LeetCode problems solved, 34-day streak, 4 Medium articles, and a unified 26-week heatmap." src="assets/stats-dark.svg" width="100%">
 </picture>
 
 <br>
@@ -155,8 +155,9 @@ GitHub, LeetCode, Medium and posts, merged into one live signal. Refreshed autom
 <!-- FEED:START -->
 - `medium` · 2026-12-10 · [Can a small local model find and fix security bugs? What I learned fine-tuning a 7B model](https://dispatch.jsipe.com/can-a-small-local-model-find-and-fix-security-bugs-what-i-learned-fine-tuning-a-7b-model-d7778a8ef837)
 - `medium` · 2026-12-06 · [AI reads, code computes, humans approve: building a freight exception copilot as a student](https://dispatch.jsipe.com/ai-reads-code-computes-humans-approve-building-a-freight-exception-copilot-as-a-student-23b2c59c6dee)
+- `github` · 2026-11-27 · [open-env-nuclei: Merge pull request #12 from chetangadhiya5062/v4.1-cleanup](https://github.com/chetangadhiya5062/open-env-nuclei/commit/7d68601317f71984a36fa3203efd978e875ad4c2)
+- `github` · 2026-11-27 · [open-env-nuclei: docs: model choice guide, leak policy, changelog and phase notes for …](https://github.com/chetangadhiya5062/open-env-nuclei/commit/6b042adde136368537015630805dcb23e2e16ec2)
 - `medium` · 2026-10-19 · [“The Schema as Contract: How to Design AI + Deterministic Systems That Don’t Lose Money”](https://medium.com/@ChetanGadhiy017/the-schema-as-contract-how-to-design-ai-deterministic-systems-that-dont-lose-money-8bd1ca73fb02)
-- `medium` · 2025-04-22 · [When Tech Meets Laziness: Are We Losing the Drive to Do Things Ourselves?](https://medium.com/@ChetanGadhiy017/when-tech-meets-laziness-are-we-losing-the-drive-to-do-things-ourselves-e019bfca4783)
 <!-- FEED:END -->
 
 <br>
@@ -194,4 +195,4 @@ I'm open to AI Engineer / ML Engineer / GenAI Engineer roles. Reach out and I'll
 
 ---
 
-<div align="center"><sub>built as a forward pass · auto-updated 2026-12-11 · source → <a href="https://chetangadhiya.vercel.app">chetangadhiya.vercel.app</a></sub></div>
+<div align="center"><sub>built as a forward pass · auto-updated 2026-12-12 · source → <a href="https://chetangadhiya.vercel.app">chetangadhiya.vercel.app</a></sub></div>
