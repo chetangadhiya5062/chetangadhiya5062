@@ -141,7 +141,7 @@ GitHub, LeetCode, Medium and posts, merged into one live signal. Refreshed autom
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg">
-  <img alt="Live activity: 432 GitHub contributions in 365 days, 233 LeetCode problems solved, 34-day streak, 4 Medium articles, and a unified 26-week heatmap." src="assets/stats-dark.svg" width="100%">
+  <img alt="Live activity: 438 GitHub contributions in 365 days, 233 LeetCode problems solved, 34-day streak, 4 Medium articles, and a unified 26-week heatmap." src="assets/stats-dark.svg" width="100%">
 </picture>
 
 <br>
@@ -195,4 +195,4 @@ I'm open to AI Engineer / ML Engineer / GenAI Engineer roles. Reach out and I'll
 
 ---
 
-<div align="center"><sub>built as a forward pass · auto-updated 2026-12-12 · source → <a href="https://chetangadhiya.vercel.app">chetangadhiya.vercel.app</a></sub></div>
+<div align="center"><sub>built as a forward pass · auto-updated 2026-12-13 · source → <a href="https://chetangadhiya.vercel.app">chetangadhiya.vercel.app</a></sub></div>
