@@ -195,4 +195,4 @@ I'm open to AI Engineer / ML Engineer / GenAI Engineer roles. Reach out and I'll
 
 ---
 
-<div align="center"><sub>built as a forward pass · auto-updated 2026-12-25 · source → <a href="https://chetangadhiya.vercel.app">chetangadhiya.vercel.app</a></sub></div>
+<div align="center"><sub>built as a forward pass · auto-updated 2026-12-26 · source → <a href="https://chetangadhiya.vercel.app">chetangadhiya.vercel.app</a></sub></div>
